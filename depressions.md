@@ -3,8 +3,9 @@
 ## INTRODUCTION
 There are a few related problems:
 * deciding which points are ocean, and lakes
-* filling lakes
+* filling lakes (from rain, and from rivers)
 * redirecting all flow into a lake to its exit point
+* spread water out over flood plains and around obstacles
 
 The most obvious definition of ocean is:
 * any sub-sea-level point along the edge
@@ -28,16 +29,14 @@ We construct an array of (per Mesh Point) down-hill pointers in a single pass, n
 
 Subsequent hyrdological processing (for water flux, absorbtion, erosion, and sedimentation) proceeds from highest-to-lowest, so that by the time we process any point, we already know how much water it has received from its up-hill neighbors.
 
-## THE PROBLEMS
+## BETTER INFORMED ALGORITHMS
 
-The approach I have taken to consolidating local depressions into larger bodies is:
-* find the exit point
-* (TRICK) relocate all points in the local depression to be epsilon higher than the exit point, and preserve their relative height orderings (to ensure correct highest-to-lowest processing).
-* make the exit point be the down-hill neighbor of the local minimum.
-* re-designate all points in the local depression to be in the same depression as the exit point
-* iterate until no further changes are made.
-
-The good news is that this approach successfully consolidates local depressions until reaching something that drains to the ocean.  The bad news is that (despite many attempts) I have been unable to find a way to distinguish a sub-oceanic depression (that is legitimately ocean) from an inland sub-sea-level depression that drains to the sea but is not, itself oceanic.
-
-
-
+Mei, Decaudin, Hu:
+* each cell has a terrain height and an (instantaneous) water level (associated with rain-fall and evaporation).
+* water flows out of a cell based on hydrostatic pressure (differences in terrain and water height).  We can iteratively adjust the flow rates based on changing hydrostatic pressure.  Compute all four flows, and then normalize the result back to the available water.
+* the iteration converges faster and avoids oscillation if we use the average of the last two heights rather than the last height.
+* Given the length of the boundary between two cells and the dZ we can compute the flow velocity.
+* Transport Capacity of a cell is a capacity constant * sin(slope) * |velocity| ... but this results in negligible erosion (despite velocity) at low slopes.  It may be useful to use a minimum value for slope.
+* If C > disolved soil, some more erodes;  if C < disolved soil; some falls out;  There can be distinct capacity constants for disolving and precipitation.
+* There is transport to/from each neighbor, and these must be normalized to the sum total velocity and soil remaining for transport.
+* The evaporation rate is a function of the temperature ... and they say, of the volume (vs the area).
