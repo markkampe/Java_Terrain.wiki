@@ -36,7 +36,7 @@ There is a related problem involving inland lakes.  If they receive more water t
 My approach was:
 1. identify all depressions: low-points (that drain to nowhere) and their watersheds (points that drain to them).
 2. for each depression, find the lowest neighbor that drains to somewhere else.  This, I will call the escape point.
-3. designate the escape point to be down-hill from the low-point, and then raise all points in the depression (that are below the escape point) to be epsilon above the escape point.
+3. designate the escape point to be down-hill from the low-point, and then raise all points in the depression (that are below the escape point) to be epsilon above the escape point.  This is necessary so that flow from these points is evaluated before and contributes to the flow through the exit point.
 
 This consolidation of local depression into larger bodies is a recursive process (find a depression, find its exit point, adjust all points in the depression accordingly).  But 
 (a) the number of depressions, and points in them is probably relatively small
