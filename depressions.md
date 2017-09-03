@@ -1,6 +1,20 @@
 # Oceanic and In-land Depressions and Water Flow
 
 ## INTRODUCTION
+Martin O'Leary came up with a very simple/efficient river generation heuristic:
+* identify the most down-hill neighbor of every mesh point
+* all water flows to that most down-hill neighbor
+* erosion is a linear function of speed (determined by slope) and flow volume
+
+This did a very nice job for river generation, but as nearly as I can tell, 
+he had an approach to (but had not completed) lakes
+and had not yet tried to address deposition. 
+I wanted to implement lakes, alluvial deposition, and flood-plains
+(the former being key land features, and the latter two creating farm land).
+As I worked on this, I started to gain some appreciation for:
+* How much complexity O'Leary avoided by the "all flows to the most downhill neighbor" simplification.
+* The limitations of this approach for filling depressions and creating flood-plains. 
+
 There are a few related problems:
 * deciding which points are ocean, and lakes
 * filling lakes (from rain, and from rivers)
