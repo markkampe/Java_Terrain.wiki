@@ -21,7 +21,11 @@ There are a few related problems:
 * redirecting all flow into a lake to its exit point
 * spread water out over flood plains and around obstacles
 
-The most obvious definition of ocean is:
+### Defining the Ocean
+
+The most obvious definition of ocean is "any point below sea level" ...
+but that includes inland depressions (like "Death Valley"). 
+My next attempt was:
 * any sub-sea-level point along the edge
 * any sub-sea-level point that borders an ocean point
 
