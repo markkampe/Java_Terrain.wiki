@@ -33,6 +33,11 @@ Unfortunately, this is a recursive (i.e. computationally expensive) definition, 
 
 There is a related problem involving inland lakes.  If they receive more water than they can absorb, they fill until they reach a point that drains to somewhere else; Then, all points in the depression should be considered to be part of that "somewhere else watershed" and the low point of the local depression should be treated as if it were up-hill from the exit point.
 
+My approach was:
+1. identify all depressions: low-points (that drain to nowhere) and their watersheds (points that drain to them).
+2. for each depression, find the lowest neighbor that drains to somewhere else.  This, I will call the escape point.
+3. designate the escape point to be down-hill from the low-point, and then raise all points in the depression (that are below the escape point) to be epsilon above the escape point.
+
 This consolidation of local depression into larger bodies is a recursive process (find a depression, find its exit point, adjust all points in the depression accordingly).  But 
 (a) the number of depressions, and points in them is probably relatively small
 (b) exit points can be found by walking the tree of neighbors until we hit the outer rim
