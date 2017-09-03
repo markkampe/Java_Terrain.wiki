@@ -12,8 +12,8 @@ and had not yet tried to address deposition.
 I wanted to implement lakes, alluvial deposition, and flood-plains
 (the former being key land features, and the latter two creating farm land).
 As I worked on this, I started to gain some appreciation for:
-* How much complexity O'Leary avoided by the "all flows to the most downhill neighbor" simplification.
-* The limitations of this approach for filling depressions and creating flood-plains. 
+* How much complexity O'Leary avoided by the "all flows to the most downhill neighbor" simplification (we know where all excess water flows, and can calculate all flow in a single highest-to-lowest pass)
+* The limitations of this approach for filling depressions and creating flood-plains (where water flows to places other than the lowest neigbor, or even up-hill).
 
 There are a few related problems:
 * deciding which points are ocean, and lakes
